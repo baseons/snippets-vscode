@@ -62,7 +62,7 @@
         "baseons": "html"
       },
       "[baseons]": {
-        "editor.defaultFormatter": "vscode.html-language-features"
+        "editor.defaultFormatter": "Baseons.baseons"
       }
     },
     "snippets": [

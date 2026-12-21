@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const { formatBaseons } = require('../formatter');
+const packageJson = require('../package.json');
 
 const options = {
     indent_size: 4,
@@ -12,21 +13,84 @@ const options = {
 };
 
 const formattedLoop = formatBaseons(
-    '<div>\n    @for($index = 0; $index < 3; $index++) <p>Item {{ $index + 1 }}</p>\n        @endfor\n</div>',
+    '<div>\n    @for($index = 0; $index < 3; $index++)\n    <p>Item {{ $index + 1 }}</p>\n    @endfor\n</div>',
     options
 );
 assert.match(formattedLoop, /\n    @for\(/);
+assert.match(formattedLoop, /\n        <p>Item \{\{ \$index \+ 1 \}\}<\/p>\n/);
 assert.match(formattedLoop, /\n    @endfor\n/);
+assert.equal(
+    packageJson.contributes.configurationDefaults['[baseons]']['editor.defaultFormatter'],
+    `${packageJson.publisher}.${packageJson.name}`
+);
+
+const formattedSiblingLoop = formatBaseons(
+    '<div>\n'
+    + '    @for($index = 0; $index < 3; $index++)\n'
+    + '        <p>First</p>\n'
+    + '            <p>Second</p>\n'
+    + '                <p>Third</p>\n'
+    + '    @endfor\n'
+    + '</div>',
+    options
+);
+const siblingParagraphs = formattedSiblingLoop.split('\n')
+    .filter(line => line.includes('<p>'));
+assert.deepEqual(
+    siblingParagraphs.map(line => line.match(/^ */)[0].length),
+    [8, 8, 8]
+);
+
+const formattedMisindentedLoop = formatBaseons(
+    '                @for($index = 0; $index < 3; $index++)\n'
+    + '                        {{}} <p>Item {{ $index + 1 }}</p>\n'
+    + '                            {{}}\n'
+    + '                            <p>Item {{ $index + 1 }}</p>\n\n'
+    + '                @endfor',
+    options
+);
+assert.match(formattedMisindentedLoop, /\n {20}\{\{\}\}\n/);
+assert.match(formattedMisindentedLoop, /\n {20}<p>Item \{\{ \$index \+ 1 \}\}<\/p>\n/);
+assert.match(formattedMisindentedLoop, /\n {16}@endfor\n/);
 
 const formattedNestedBlocks = formatBaseons(
     '<div>\n    @if($show)\n        @foreach($items as $item)\n        <p>{{ $item }}</p>\n            @endforeach\n        @else\n            <p>Empty</p>\n    @endif\n</div>',
     options
 );
 assert.match(formattedNestedBlocks, /\n    @if\(\$show\)/);
-assert.match(formattedNestedBlocks, /\n    @foreach\(/);
-assert.match(formattedNestedBlocks, /\n    @endforeach\n/);
+assert.match(formattedNestedBlocks, /\n        @foreach\(/);
+assert.match(formattedNestedBlocks, /\n            <p>\{\{ \$item \}\}<\/p>\n/);
+assert.match(formattedNestedBlocks, /\n        @endforeach\n/);
 assert.match(formattedNestedBlocks, /\n    @else\n/);
 assert.match(formattedNestedBlocks, /\n    @endif\n/);
+assert.match(formattedNestedBlocks, /\n        <p>Empty<\/p>\n/);
+
+const formattedAllBlocks = formatBaseons(
+    '<div>\n@if($show)\n<p>Shown</p>\n@elseif($other)\n<p>Other</p>\n@else\n<p>Hidden</p>\n@endif\n@foreach($items as $item)\n<p>{{ $item }}</p>\n@endforeach\n@while($running)\n<p>Running</p>\n@endwhile\n@for($i = 0; $i < 2; $i++)\n<p>{{ $i }}</p>\n@endfor\n@section(\'content\')\n<p>Section</p>\n@endsection\n</div>',
+    options
+);
+assert.match(formattedAllBlocks, /\n    @if\(\$show\)\n/);
+assert.match(formattedAllBlocks, /\n        <p>Shown<\/p>\n/);
+assert.match(formattedAllBlocks, /\n    @elseif\(\$other\)\n/);
+assert.match(formattedAllBlocks, /\n    @foreach\(/);
+assert.match(formattedAllBlocks, /\n        <p>\{\{ \$item \}\}<\/p>\n/);
+assert.match(formattedAllBlocks, /\n    @endforeach\n/);
+assert.match(formattedAllBlocks, /\n    @while\(/);
+assert.match(formattedAllBlocks, /\n    @endwhile\n/);
+assert.match(formattedAllBlocks, /\n    @for\(/);
+assert.match(formattedAllBlocks, /\n    @endfor\n/);
+assert.match(formattedAllBlocks, /\n    @section\(/);
+assert.match(formattedAllBlocks, /\n    @endsection\n/);
+
+const formattedSectionDirectives = formatBaseons(
+    '@section(\'content\')\n@url\n@php\n$test = \'test\';\n@endphp\n@endsection',
+    options
+);
+assert.match(formattedSectionDirectives, /\n    @url\n/);
+assert.match(formattedSectionDirectives, /\n    @php\n/);
+assert.match(formattedSectionDirectives, /\n        \$test = 'test';\n/);
+assert.match(formattedSectionDirectives, /\n    @endphp\n/);
+assert.match(formattedSectionDirectives, /\n@endsection\n/);
 
 const formattedPhpBlock = formatBaseons(
     '<div>\n@php\n$test = \'test\';\nif ($test) {\n$test .= \'ok\';\n}\n@endphp\n</div>',
