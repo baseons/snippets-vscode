@@ -1,0 +1,10 @@
+.git/**
+.gitignore
+.vscode/**
+.vscode-test/**
+builds/**
+tests/**
+node_modules/.cache/**
+node_modules/**/.bin/**
+notes.txt
+*.vsix

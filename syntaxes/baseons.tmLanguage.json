@@ -1,0 +1,199 @@
+{
+  "name": "Baseons",
+  "scopeName": "text.html.php.baseons",
+  "fileTypes": ["base"],
+  "patterns": [
+    { "include": "#baseons-style" },
+    { "include": "#baseons-script" },
+    { "include": "text.html.php" },
+    { "include": "#baseons-comment" },
+    { "include": "#baseons-echo" },
+    { "include": "#baseons-php-block" },
+    { "include": "#baseons-directive" }
+  ],
+  "injections": {
+    "L:meta.tag": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.php.baseons",
+          "begin": "\\{\\{\\s*",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.baseons" }
+          },
+          "end": "\\s*\\}\\}",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.baseons" }
+          },
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        },
+        {
+          "begin": "(@(?:if|elseif|foreach|while|for|section|include|yield|url|route|server|csrf|old))\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.baseons" },
+            "2": { "name": "punctuation.definition.parameters.begin.baseons" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.parameters.end.baseons" }
+          },
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        },
+        {
+          "name": "keyword.control.baseons",
+          "match": "@(?:if|else|elseif|foreach|while|for|endif|endfor|endforeach|section|endsection|endwhile|break|continue|include|yield|url|route|server|csrf|old|php|endphp)\\b"
+        }
+      ]
+    }
+  },
+  "repository": {
+    "baseons-style": {
+      "patterns": [
+        {
+          "begin": "(?i)(<)(style)(?=[\\s/>])([^>]*)(>)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.style.html" },
+            "3": { "name": "meta.tag.attributes.style.html" },
+            "4": { "name": "punctuation.definition.tag.end.html" }
+          },
+          "end": "(?i)(</)(style)(\\s*)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.style.html" },
+            "4": { "name": "punctuation.definition.tag.end.html" }
+          },
+          "contentName": "meta.embedded.block.css.baseons",
+          "patterns": [
+            { "include": "#baseons-comment" },
+            { "include": "#baseons-echo" },
+            { "include": "#baseons-php-block" },
+            { "include": "#baseons-directive" },
+            { "include": "source.css" }
+          ]
+        }
+      ]
+    },
+
+    "baseons-script": {
+      "patterns": [
+        {
+          "begin": "(?i)(<)(script)(?=[\\s/>])([^>]*)(>)",
+          "beginCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.script.html" },
+            "3": { "name": "meta.tag.attributes.script.html" },
+            "4": { "name": "punctuation.definition.tag.end.html" }
+          },
+          "end": "(?i)(</)(script)(\\s*)(>)",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.tag.begin.html" },
+            "2": { "name": "entity.name.tag.script.html" },
+            "4": { "name": "punctuation.definition.tag.end.html" }
+          },
+          "contentName": "meta.embedded.block.javascript.baseons",
+          "patterns": [
+            { "include": "#baseons-comment" },
+            { "include": "#baseons-echo" },
+            { "include": "#baseons-php-block" },
+            { "include": "#baseons-directive" },
+            { "include": "source.js" }
+          ]
+        }
+      ]
+    },
+
+    "baseons-comment": {
+      "patterns": [
+        {
+          "name": "comment.block.baseons",
+          "begin": "\\{\\{--",
+          "end": "--\\}\\}"
+        }
+      ]
+    },
+
+    "baseons-echo": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.php.baseons",
+          "begin": "\\{\\{\\s*",
+          "beginCaptures": {
+            "0": { "name": "punctuation.section.embedded.begin.baseons" }
+          },
+          "end": "\\s*\\}\\}",
+          "endCaptures": {
+            "0": { "name": "punctuation.section.embedded.end.baseons" }
+          },
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        }
+      ]
+    },
+
+    "baseons-php-block": {
+      "patterns": [
+        {
+          "name": "meta.embedded.block.php.baseons",
+          "begin": "@php",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.begin.baseons"
+            }
+          },
+          "end": "@endphp",
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.embedded.end.baseons"
+            }
+          },
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        }
+      ]
+    },
+
+    "baseons-directive": {
+      "patterns": [
+        {
+          "begin": "(@(?:if|elseif|foreach|while|for|section|include|yield|url|route|server|csrf|old))\\s*(\\()",
+          "beginCaptures": {
+            "1": { "name": "keyword.control.baseons" },
+            "2": { "name": "punctuation.definition.parameters.begin.baseons" }
+          },
+          "end": "(\\))",
+          "endCaptures": {
+            "1": { "name": "punctuation.definition.parameters.end.baseons" }
+          },
+          "contentName": "source.php",
+          "patterns": [
+            {
+              "include": "source.php"
+            }
+          ]
+        },
+        {
+          "name": "keyword.control.baseons",
+          "match": "@(?:if|else|elseif|foreach|while|for|endif|endfor|endforeach|section|endsection|endwhile|break|continue|include|yield|url|route|server|csrf|old|php|endphp)\\b"
+        }
+      ]
+    }
+  }
+}

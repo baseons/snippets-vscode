@@ -1,0 +1,87 @@
+{
+  "name": "baseons",
+  "displayName": "Baseons Snippets",
+  "description": "HTML-compatible snippets and syntax support for Baseons files.",
+  "version": "0.0.3",
+  "publisher": "Baseons",
+  "icon": "images/logo.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/baseons/snippets-vscode.git"
+  },
+  "homepage": "https://github.com/baseons/snippets-vscode",
+  "keywords": [
+    "snippets",
+    "baseons",
+    "base",
+    "php",
+    "html"
+  ],
+  "scripts": {
+    "test": "node --check extension.js && node -e \"for (const f of ['package.json','snippets/baseons.json','syntaxes/baseons.tmLanguage.json','language-configuration.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))\"",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Snippets",
+    "Programming Languages"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "baseons",
+        "aliases": [
+          "Baseons",
+          "baseons",
+          "base"
+        ],
+        "filenamePatterns": [
+          "base",
+          "*.base"
+        ],
+        "extensions": [
+          ".base"
+        ],
+        "configuration": "language-configuration.json",
+        "icon": {
+          "light": "images/logo.png",
+          "dark": "images/logo.png"
+        }
+      }
+    ],
+    "configurationDefaults": {
+      "emmet.includeLanguages": {
+        "baseons": "html"
+      },
+      "[baseons]": {
+        "editor.defaultFormatter": "vscode.html-language-features"
+      }
+    },
+    "snippets": [
+      {
+        "language": "baseons",
+        "path": "snippets/baseons.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "baseons",
+        "scopeName": "text.html.php.baseons",
+        "path": "syntaxes/baseons.tmLanguage.json",
+        "embeddedLanguages": {
+          "source.php": "php",
+          "source.css": "css",
+          "source.js": "javascript",
+          "meta.embedded.block.javascript.baseons": "javascript",
+          "meta.embedded.block.css.baseons": "css"
+        }
+      }
+    ]
+  },
+  "dependencies": {
+    "js-beautify": "^2.0.3"
+  }
+}
