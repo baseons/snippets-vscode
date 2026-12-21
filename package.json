@@ -2,7 +2,7 @@
   "name": "baseons",
   "displayName": "Baseons Snippets",
   "description": "HTML-compatible snippets and syntax support for Baseons files.",
-  "version": "0.0.3",
+  "version": "1.0.0",
   "publisher": "Baseons",
   "icon": "images/logo.png",
   "repository": {
