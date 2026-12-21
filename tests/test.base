@@ -63,7 +63,7 @@
 
                 <div class="numbered-items">
                     @for($index = 0; $index < 3; $index++) <p>Item {{ $index + 1 }}</p>
-                        @endfor
+                    @endfor
                 </div>
             </section>
 
@@ -79,7 +79,7 @@
                 @yield('content')
 
                 <nav class="example-links" aria-label="Links de exemplo">
-                    <a href="{{ url() }}" data="@url">Ver produtos</a>
+                    <a href="@url">Home</a>
                     <a href="@route('products.show')">Detalhes do produto</a>
                 </nav>
 

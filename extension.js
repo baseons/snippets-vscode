@@ -1,5 +1,5 @@
 const vscode = require('vscode');
-const beautifyHtml = require('js-beautify').html;
+const { formatBaseons } = require('./formatter');
 
 function activate(context) {
     const provider = vscode.languages.registerDocumentFormattingEditProvider('baseons', {
@@ -23,7 +23,7 @@ function activate(context) {
                 };
 
                 // Aplica a formatação HTML ao texto
-                const formattedText = beautifyHtml(fullText, formatOptions);
+                const formattedText = formatBaseons(fullText, formatOptions);
 
                 // Seleção segura do documento inteiro
                 const lastLine = document.lineAt(document.lineCount - 1);

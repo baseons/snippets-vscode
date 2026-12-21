@@ -18,7 +18,7 @@
     "html"
   ],
   "scripts": {
-    "test": "node --check extension.js && node -e \"for (const f of ['package.json','snippets/baseons.json','syntaxes/baseons.tmLanguage.json','language-configuration.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))\"",
+    "test": "node --check extension.js && node -e \"for (const f of ['package.json','snippets/baseons.json','syntaxes/baseons.tmLanguage.json','language-configuration.json']) JSON.parse(require('fs').readFileSync(f,'utf8'))\" && node tests/formatter.test.js",
     "package": "npx --yes @vscode/vsce package"
   },
   "engines": {
