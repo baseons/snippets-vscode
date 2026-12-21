@@ -27,3 +27,14 @@ assert.match(formattedNestedBlocks, /\n    @foreach\(/);
 assert.match(formattedNestedBlocks, /\n    @endforeach\n/);
 assert.match(formattedNestedBlocks, /\n    @else\n/);
 assert.match(formattedNestedBlocks, /\n    @endif\n/);
+
+const formattedPhpBlock = formatBaseons(
+    '<div>\n@php\n$test = \'test\';\nif ($test) {\n$test .= \'ok\';\n}\n@endphp\n</div>',
+    options
+);
+assert.match(formattedPhpBlock, /\n    @php\n/);
+assert.match(formattedPhpBlock, /\n        \$test = 'test';\n/);
+assert.match(formattedPhpBlock, /\n        if \(\$test\) \{\n/);
+assert.match(formattedPhpBlock, /\n            \$test .= 'ok';\n/);
+assert.match(formattedPhpBlock, /\n        \}\n/);
+assert.match(formattedPhpBlock, /\n    @endphp\n/);

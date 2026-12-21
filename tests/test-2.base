@@ -7,23 +7,29 @@
         <title>Document</title>
     </head>
 
-    <body>   
+    <body>
 
         @foreach($item as $list)
         {{ $list }}
+
+        <p>test</p>
         @endforeach
 
 
         {{ $value }}
 
         @if($value->test, phpinfo())
+        <p>test</p>
+        @elseif($value->test )
+        <p>test</p>
         @else
+        <p>test</p>
         @endif
 
-        @else
-        @elseif($value->test )
+     
         @foreach
         @while
+        
         @for
         @include()
         @section @endsection
@@ -49,14 +55,26 @@
         </style>
 
         <style scoped>
-            .from-{{ $theme }} {
+            .from- {
+                    {
+                    $theme
+                }
+            }
+
+                {
                 background: var(--baseons-color);
             }
+
         </style>
 
         <script type="module">
-            const theme = {{ json_encode($theme) }};
+            const theme = {
+                {
+                    json_encode($theme)
+                }
+            };
             console.log(theme);
+
         </script>
     </body>
 

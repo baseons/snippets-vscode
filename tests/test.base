@@ -90,8 +90,8 @@
                 <h2>Bloco PHP</h2>
 
                 @php
-                $pageTitle = 'Resumo';
-                $itemCount = 3;
+                    $pageTitle = 'Resumo';
+                    $itemCount = 3;
                 @endphp
 
                 <p>{{ $pageTitle }}: {{ $itemCount }} itens</p>
