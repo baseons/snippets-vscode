@@ -19,17 +19,14 @@
         @endphp
 
         @section('test')
-            <div class="col-12 col-md-4">
-                <label class="form-label" for="userStateUf">Estado</label>
-                <select class="form-select" id="userStateUf" name="endereco[uf]" autocomplete="address-level1">
-                    <option value="" selected>Selecione um estado</option>
-                    @foreach(estados() as $uf => $estado)
-                        <option value="{{ $uf }}" data-state-name="{{ $estado }}">{{ $estado }} ({{ $uf }})</option>
+            <div>
+                <select>
+                    @foreach(states() as $uf => $state)
+                        <option value="{{ $uf }}" data-state-name="{{ $state }}">{{ $state }} ({{ $uf }})</option>
                     @endforeach
                 </select>
             </div>
         @endsection
-
 
         <header class="page-header">
             <p class="eyebrow">Practical examples</p>
