@@ -1,8 +1,13 @@
 {
   "Baseons If Block": {
     "prefix": "@if",
-    "body": ["@if(${1:condition})", "    ${0}", "@endif"],
+    "body": ["@if(${1:})", "    ${0}", "@endif"],
     "description": "Create an if block"
+  },
+  "Baseons End If": {
+    "prefix": "@endif",
+    "body": "@endif",
+    "description": "Close an if block"
   },
 
   "Baseons Else Block": {
@@ -13,26 +18,41 @@
 
   "Baseons Elseif Block": {
     "prefix": "@elseif",
-    "body": ["@elseif(${1:condition})", "    ${0}"],
+    "body": ["@elseif(${1:})", "    ${0}"],
     "description": "Create an elseif block"
   },
 
   "Baseons Foreach Block": {
     "prefix": "@foreach",
-    "body": ["@foreach(${1:item} as ${2:list})", "    ${0}", "@endforeach"],
+    "body": ["@foreach(${1:} as ${2:})", "    ${0}", "@endforeach"],
     "description": "Create a foreach block"
+  },
+  "Baseons End Foreach": {
+    "prefix": "@endforeach",
+    "body": "@endforeach",
+    "description": "Close a foreach block"
   },
 
   "Baseons While Block": {
     "prefix": "@while",
-    "body": ["@while(${1:condition})", "    ${0}", "@endwhile"],
+    "body": ["@while(${1:})", "    ${0}", "@endwhile"],
     "description": "Create a while block"
+  },
+  "Baseons End While": {
+    "prefix": "@endwhile",
+    "body": "@endwhile",
+    "description": "Close a while block"
   },
 
   "Baseons For Block": {
     "prefix": "@for",
-    "body": ["@for(${1:init}; ${2:condition}; ${3:update})", "    ${0}", "@endfor"],
+    "body": ["@for(${1:}; ${2:}; ${3:update})", "    ${0}", "@endfor"],
     "description": "Create a for block"
+  },
+  "Baseons End For": {
+    "prefix": "@endfor",
+    "body": "@endfor",
+    "description": "Close a for block"
   },
 
   "Baseons Include": {
@@ -43,25 +63,30 @@
 
   "Baseons Section Block": {
     "prefix": "@section",
-    "body": ["@section('${1:name}')", "    ${0}", "@endsection"],
+    "body": ["@section('${1:}')", "    ${0}", "@endsection"],
     "description": "Set yield value"
+  },
+  "Baseons End Section": {
+    "prefix": "@endsection",
+    "body": "@endsection",
+    "description": "Close a section block"
   },
 
   "Baseons Section Yield": {
     "prefix": "@yield",
-    "body": ["@yield('${1:name}')"],
+    "body": ["@yield('${1:}')"],
     "description": "Create a section yield"
   },
 
   "Baseons Url": {
     "prefix": "@url",
-    "body": ["@url('${1:path}')"],
+    "body": ["@url('${1:}')"],
     "description": "Create a url path"
   },
 
   "Baseons Route": {
     "prefix": "@route",
-    "body": ["@route('${1:name}')"],
+    "body": ["@route('${1:}')"],
     "description": "Create a route path"
   },
 
@@ -73,13 +98,13 @@
 
   "Baseons Server": {
     "prefix": "@server",
-    "body": ["@server('${1:name}')"],
+    "body": ["@server('${1:}')"],
     "description": "Create a server path"
   },
 
   "Baseons Old": {
     "prefix": "@old",
-    "body": ["@old('${1:name}')"],
+    "body": ["@old('${1:}')"],
     "description": "Old request value"
   },
 
@@ -87,6 +112,11 @@
     "prefix": "@php",
     "body": ["@php", "    ${0}", "@endphp"],
     "description": "Create a section php"
+  },
+  "Baseons End PHP": {
+    "prefix": "@endphp",
+    "body": "@endphp",
+    "description": "Close a PHP block"
   },
 
   "Baseons Break": {
@@ -109,7 +139,7 @@
 
   "Baseons Comment": {
     "prefix": "{{--",
-    "body": "{{-- ${1:comment} --}}",
+    "body": "{{-- ${1:} --}}",
     "description": "Insert a Baseons comment"
   }
 }

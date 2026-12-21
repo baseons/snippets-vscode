@@ -9,7 +9,7 @@
 
     <body>
         {{-- Comentários Baseons não aparecem no HTML renderizado. --}}
-
+           
         <header class="page-header">
             <p class="eyebrow" {{ $test->a }} @csrf>Guia de exemplos</p>
             <h1>Plugin Baseons</h1>
@@ -37,42 +37,42 @@
                 @if(condition)um@elseif(condition)dois@endif
                 <p>ops</p>
 
-                @if($user->isAdmin)
-                    <p class="notice">Área de administração</p>
-                @elseif($user->isEditor)
-                    <p class="notice">Área de edição</p>
-                @else
-                    <p class="notice">Área do usuário</p>
-                @endif
+        @if($user->isAdmin)
+                <p class="notice">Área de administração</p>
+        @elseif($user->isEditor)
+                <p class="notice">Área de edição</p>
+        @else
+                <p class="notice">Área do usuário</p>
+        @endif
             </section>
 
             <section class="card" id="loops">
                 <h2>Laços</h2>
 
                 <ul class="item-list">
-                @foreach($items as $item)
-                    @if($item->isHidden)
-                        @continue
-                    @endif
+        @foreach($items as $item)
+            @if($item->isHidden)
+                @continue
+            @endif
 
                     <li>{{ $item->name }}</li>
 
-                    @if($loop->iteration >= 10)
-                        @break
-                    @endif
-                @endforeach
+            @if($loop->iteration >= 10)
+                @break
+            @endif
+        @endforeach
                 </ul>
 
                 <div class="numbered-items">
-                @for($index = 0; $index < 3; $index++)
-                    @if($loop->iteration >= 10)
-                        @break
-                    @endif
+        @for($index = 0; $index < 3; $index++)
+            @if($loop->iteration >= 10)
+                @break
+            @endif
 
                     <p>Item </p>
                     <p>linha nao formatada</p>
                     <p>linha nao formatada</p>
-                @endfor
+        @endfor
                 </div>
             </section>
 
@@ -81,16 +81,16 @@
 
                 @include('partials.navigation')
 
-                @section('content')
+        @section('content')
 
-                    @if(condition)
-                        @php
+            @if(condition)
+                @php
 
-                        @endphp
-                    @endif
+                @endphp
+            @endif
 
 
-                @endsection
+        @endsection
 
                 @yield('content')
 
