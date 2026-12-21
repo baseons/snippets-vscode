@@ -15,12 +15,14 @@
     "L:meta.tag": {
       "patterns": [
         { "include": "#baseons-echo" },
+        { "include": "#baseons-php-block" },
         { "include": "#baseons-directive" }
       ]
     },
     "L:meta.tag string.quoted.double.html": {
       "patterns": [
         { "include": "#baseons-echo" },
+        { "include": "#baseons-php-block" },
         { "include": "#baseons-directive" }
       ]
     }
