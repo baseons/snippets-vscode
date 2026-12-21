@@ -18,6 +18,19 @@
             $pendingTasks = $pendingTasks ?? [];
         @endphp
 
+        @section('test')
+            <div class="col-12 col-md-4">
+                <label class="form-label" for="userStateUf">Estado</label>
+                <select class="form-select" id="userStateUf" name="endereco[uf]" autocomplete="address-level1">
+                    <option value="" selected>Selecione um estado</option>
+                    @foreach(estados() as $uf => $estado)
+                        <option value="{{ $uf }}" data-state-name="{{ $estado }}">{{ $estado }} ({{ $uf }})</option>
+                    @endforeach
+                </select>
+            </div>
+        @endsection
+
+
         <header class="page-header">
             <p class="eyebrow">Practical examples</p>
             <h1>{{ $pageTitle }}</h1>
@@ -40,15 +53,15 @@
             <section id="loops">
                 <h2>Loops, break, and continue</h2>
                 <ul>
-                @foreach($items as $item)
-                    @if($item['isHidden'])
-                        @continue
-                    @endif
-                    <li>{{ $item['name'] }}</li>
-                    @if($loop->iteration >= 10)
-                        @break
-                    @endif
-                @endforeach
+                    @foreach($items as $item)
+                        @if($item['isHidden'])
+                            @continue
+                        @endif
+                        <li>{{ $item['name'] }}</li>
+                        @if($loop->iteration >= 10)
+                            @break
+                        @endif
+                    @endforeach
                 </ul>
 
                 <h3>While loop</h3>

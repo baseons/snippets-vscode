@@ -24,6 +24,27 @@ assert.equal(
     `${packageJson.publisher}.${packageJson.name}`
 );
 
+const formattedSectionElements = formatBaseons(
+    '@section(\'test\')\n'
+    + '<div>\n'
+    + '<label>Estado</label>\n'
+    + '<select>\n'
+    + '<option>Selecione</option>\n'
+    + '@foreach(estados() as $estado)\n'
+    + '<option>{{ $estado }}</option>\n'
+    + '@endforeach\n'
+    + '</select>\n'
+    + '</div>\n'
+    + '@endsection',
+    options
+);
+const sectionElementLines = formattedSectionElements.split('\n')
+    .filter(line => /<\/?(div|label|select|option)\b|@foreach|@endforeach/.test(line));
+assert.deepEqual(
+    sectionElementLines.map(line => line.match(/^ */)[0].length),
+    [4, 8, 8, 12, 12, 16, 12, 8, 4]
+);
+
 const formattedSiblingLoop = formatBaseons(
     '<div>\n'
     + '    @for($index = 0; $index < 3; $index++)\n'

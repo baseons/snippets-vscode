@@ -75,7 +75,6 @@ function indentDirectiveBlocks(text, options) {
     const indentChar = options?.indent_char || ' ';
     const unit = indentChar === '\t' ? '\t' : indentChar.repeat(indentSize);
     const stack = [];
-    let lastClosedIndent = null;
     let phpIndentation = null;
 
     const lines = text.split('\n').flatMap(line => {
@@ -117,36 +116,39 @@ function indentDirectiveBlocks(text, options) {
     });
 
     return lines.map(line => {
+        const shiftIndentation = levels => {
+            if (!levels || !line.trim()) return line;
+            const indentation = line.match(/^(\s*)/)[1];
+            return indentation + unit.repeat(levels) + line.slice(indentation.length);
+        };
         const directive = line.match(/^(\s*)@([A-Za-z]+)\b/);
         if (!directive) {
             if (!stack.length || !line.trim()) return line;
             const indentation = line.match(/^(\s*)/)[1];
             if (phpIndentation && indentation.startsWith(phpIndentation.original)) {
                 return phpIndentation.formatted
+                    + unit.repeat(stack.length - 1)
                     + indentation.slice(phpIndentation.original.length)
                     + line.slice(indentation.length);
             }
-            const blockIndentation = stack.at(-1).indentation + unit;
-            if (indentation.length >= blockIndentation.length) return line;
-            return blockIndentation + line.slice(indentation.length);
+            return shiftIndentation(stack.length);
         }
 
         const [, indentation, name] = directive;
         const normalizedName = name.toLowerCase();
 
         if (blockEndings[normalizedName] && hasInlineDirectivePair(line, normalizedName)) {
-            if (stack.length) {
-                const blockIndentation = stack.at(-1).indentation + unit;
-                return blockIndentation + line.slice(indentation.length);
-            }
-            return indentation + line.slice(indentation.length);
+            return shiftIndentation(stack.length);
         }
 
         if (normalizedName === 'php') {
             if (!stack.length) return line;
-            const blockIndentation = stack.at(-1).indentation + unit;
-            phpIndentation = { original: indentation, formatted: blockIndentation };
-            return blockIndentation + line.slice(indentation.length);
+            const formatted = shiftIndentation(stack.length);
+            phpIndentation = {
+                original: indentation,
+                formatted: formatted.match(/^(\s*)/)[1]
+            };
+            return formatted;
         }
 
         if (normalizedName === 'endphp') {
@@ -154,44 +156,32 @@ function indentDirectiveBlocks(text, options) {
                 phpIndentation = null;
                 return line;
             }
-            const blockIndentation = stack.at(-1).indentation + unit;
+            const formatted = shiftIndentation(stack.length);
             phpIndentation = null;
-            return blockIndentation + line.slice(indentation.length);
+            return formatted;
         }
 
         if (normalizedName === 'else' || normalizedName === 'elseif') {
             const opening = stack.at(-1);
             if (opening?.name === 'if') {
-                return opening.indentation + line.slice(indentation.length);
+                return shiftIndentation(stack.length - 1);
             }
             return line;
         }
 
         const opener = blockOpeners[normalizedName];
         if (opener && stack.at(-1)?.name === opener) {
-            const opening = stack.pop();
-            lastClosedIndent = opening.indentation;
-            return opening.indentation + line.slice(indentation.length);
+            stack.pop();
+            return shiftIndentation(stack.length);
         }
 
         if (blockEndings[normalizedName] && normalizedName !== 'php') {
-            let openingIndent = stack.length
-                ? stack.at(-1).indentation + unit
-                : indentation;
-            if (!stack.length && lastClosedIndent !== null
-                && indentation.length > lastClosedIndent.length) {
-                openingIndent = lastClosedIndent;
-            }
-            stack.push({ name: normalizedName, indentation: openingIndent });
-            return openingIndent + line.slice(indentation.length);
+            const formatted = shiftIndentation(stack.length);
+            stack.push({ name: normalizedName });
+            return formatted;
         }
 
-        if (stack.length) {
-            const blockIndentation = stack.at(-1).indentation + unit;
-            return blockIndentation + line.slice(indentation.length);
-        }
-
-        return line;
+        return shiftIndentation(stack.length);
     }).join('\n');
 }
 
