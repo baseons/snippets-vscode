@@ -121,7 +121,7 @@
                 --baseons-muted: #64748b;
                 --baseons-surface: #ffffff;
                 --baseons-background: #f3f6fb;
-                --baseons-border: #dce4f0;
+                --baseons-border: #dce4f0;              
             }
 
             body {
