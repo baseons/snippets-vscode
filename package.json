@@ -52,6 +52,11 @@
         }
       }
     ],
+    "htmlLanguageParticipants": [
+      {
+        "languageId": "baseons"
+      }
+    ],
     "configurationDefaults": {
       "emmet.includeLanguages": {
         "baseons": "html"
