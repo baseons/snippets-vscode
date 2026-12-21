@@ -27,6 +27,7 @@ The grammar file adds recognition for:
 - `{{ ... }}` expressions
 - `@php ... @endphp` blocks
 - Baseons directives with support for parenthesized parameters
+- Baseons directives and expressions inside double-quoted HTML attributes
 - Highlighting for embedded PHP, CSS, and JavaScript
 
 ### Formatting

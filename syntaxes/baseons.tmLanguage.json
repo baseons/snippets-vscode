@@ -14,44 +14,14 @@
   "injections": {
     "L:meta.tag": {
       "patterns": [
-        {
-          "name": "meta.embedded.block.php.baseons",
-          "begin": "\\{\\{\\s*",
-          "beginCaptures": {
-            "0": { "name": "punctuation.section.embedded.begin.baseons" }
-          },
-          "end": "\\s*\\}\\}",
-          "endCaptures": {
-            "0": { "name": "punctuation.section.embedded.end.baseons" }
-          },
-          "contentName": "source.php",
-          "patterns": [
-            {
-              "include": "source.php"
-            }
-          ]
-        },
-        {
-          "begin": "(@(?:if|elseif|foreach|while|for|section|include|yield|url|route|server|csrf|old))\\s*(\\()",
-          "beginCaptures": {
-            "1": { "name": "keyword.control.baseons" },
-            "2": { "name": "punctuation.definition.parameters.begin.baseons" }
-          },
-          "end": "(\\))",
-          "endCaptures": {
-            "1": { "name": "punctuation.definition.parameters.end.baseons" }
-          },
-          "contentName": "source.php",
-          "patterns": [
-            {
-              "include": "source.php"
-            }
-          ]
-        },
-        {
-          "name": "keyword.control.baseons",
-          "match": "@(?:if|else|elseif|foreach|while|for|endif|endfor|endforeach|section|endsection|endwhile|break|continue|include|yield|url|route|server|csrf|old|php|endphp)\\b"
-        }
+        { "include": "#baseons-echo" },
+        { "include": "#baseons-directive" }
+      ]
+    },
+    "L:meta.tag string.quoted.double.html": {
+      "patterns": [
+        { "include": "#baseons-echo" },
+        { "include": "#baseons-directive" }
       ]
     }
   },
