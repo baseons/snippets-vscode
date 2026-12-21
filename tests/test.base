@@ -1,219 +1,152 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="en">
 
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Exemplos do plugin Baseons</title>
+        <title>Baseons Examples Guide</title>
+        <link rel="stylesheet" href="@url('css/app.css')">
     </head>
 
-    <body>
-        {{-- Comentários Baseons não aparecem no HTML renderizado. --}}
-           
+    <body data-current-user="{{ $user->name }}" data-item-count="{{ count($items) }}">
+        {{-- Baseons comments are not displayed in the rendered HTML. --}}
+
+        @php
+            $pageTitle = 'Baseons Examples Guide';
+            $userName = $user->name;
+            $items = $items ?? [];
+            $pendingTasks = $pendingTasks ?? [];
+        @endphp
+
         <header class="page-header">
-            <p class="eyebrow" {{ $test->a }} @csrf>Guia de exemplos</p>
-            <h1>Plugin Baseons</h1>
-            <p>Diretivas, expressões e blocos em um único template.</p>
+            <p class="eyebrow">Practical examples</p>
+            <h1>{{ $pageTitle }}</h1>
+            <p>Hello, {{ $userName }}. This page brings together the available directives and expressions.</p>
+            <p>Configured server: @server('game.snake')</p>
         </header>
 
-        <main class="content">
-            <section class="card" id="expressions">
-                <h2>Expressões e comentários</h2>
-                <p>Olá, {{ $user->name }}!</p>
-                <p>Total de itens: {{ $itemCount }}</p>
-
-                <form action="@route('profile.update')" method="post">
-                    <label for="name">Nome</label>
-                    <input type="hidden" name="_token" value="@csrf">
-                    <input id="name" name="name" value="{{ $user->name }}">
-                    <input name="previous_name" value="@old('name')">
-                </form>
-
-                {{-- Use {{ ... }} para exibir uma expressão. --}}
+        <main>
+            <section id="conditionals">
+                <h2>Conditionals</h2>
+                @if($user->isAdmin)
+                    <p class="notice">You have access to the administration area.</p>
+                @elseif($user->isEditor)
+                    <p class="notice">You can edit the content.</p>
+                @else
+                    <p class="notice">You are viewing this page as a guest.</p>
+                @endif
             </section>
 
-            <section class="card" id="conditions">
-                <h2>Condicionais</h2>
-                @if(condition)um@elseif(condition)dois@endif
-                <p>ops</p>
-
-        @if($user->isAdmin)
-                <p class="notice">Área de administração</p>
-        @elseif($user->isEditor)
-                <p class="notice">Área de edição</p>
-        @else
-                <p class="notice">Área do usuário</p>
-        @endif
-            </section>
-
-            <section class="card" id="loops">
-                <h2>Laços</h2>
-
-                <ul class="item-list">
-        @foreach($items as $item)
-            @if($item->isHidden)
-                @continue
-            @endif
-
-                    <li>{{ $item->name }}</li>
-
-            @if($loop->iteration >= 10)
-                @break
-            @endif
-        @endforeach
+            <section id="loops">
+                <h2>Loops, break, and continue</h2>
+                <ul>
+                @foreach($items as $item)
+                    @if($item['isHidden'])
+                        @continue
+                    @endif
+                    <li>{{ $item['name'] }}</li>
+                    @if($loop->iteration >= 10)
+                        @break
+                    @endif
+                @endforeach
                 </ul>
 
-                <div class="numbered-items">
-        @for($index = 0; $index < 3; $index++)
-            @if($loop->iteration >= 10)
-                @break
-            @endif
+                <h3>While loop</h3>
+                @while(count($pendingTasks) > 0)
+                    <p>{{ array_shift($pendingTasks) }}</p>
+                @endwhile
 
-                    <p>Item </p>
-                    <p>linha nao formatada</p>
-                    <p>linha nao formatada</p>
-        @endfor
+                <h3>For loop</h3>
+                @for($index = 0; $index < 3; $index++)
+                    <p>Item {{ $index + 1 }}</p>
+                @endfor
+            </section>
+
+            <section id="partials-and-sections">
+                <h2>Includes, sections, and shared content</h2>
+                @include('partials.navigation')
+
+                @section('content')
+                    <p>This content is inside the <code>content</code> section.</p>
+                    @if(count($items) > 0)
+                        <p>There are {{ count($items) }} items available.</p>
+                    @else
+                        <p>No items were found.</p>
+                    @endif
+                @endsection
+
+                <div class="section-output">
+                    @yield('content')
                 </div>
             </section>
 
-            <section class="card" id="includes-and-sections">
-                <h2>Includes, seções e valores</h2>
+            <section id="forms-and-helpers">
+                <h2>Form and helper directives</h2>
+                <form action="@route('profile.update')" method="post">
+                    @csrf
+                    <label for="name">Name</label>
+                    <input id="name" name="name" value="@old('name', $user->name)">
+                    <button type="submit">Save</button>
+                </form>
 
-                @include('partials.navigation')
-
-        @section('content')
-
-            @if(condition)
-                @php
-
-                @endphp
-            @endif
-
-
-        @endsection
-
-                @yield('content')
-
-                <nav class="example-links" aria-label="Links de exemplo">
-                    <a href="@url">Home</a>
-                    <a href="@route('products.show')">Detalhes do produto</a>
-                </nav>
-
-                @server('game.snake')
+                <p><a href="@url('account/profile')">Open profile</a></p>
+                <p>Current page route: @route('home')</p>
             </section>
 
-            <section class="card" id="php">
-                <h2>Bloco PHP</h2>
+            <section id="expressions">
+                <h2>Expressions</h2>
+                <p>User name: {{ $user->name }}</p>
+                <p>Total items: {{ count($items) }}</p>
+            </section>
 
+            <section id="php">
+                <h2>PHP block</h2>
                 @php
-                    $pageTitle = 'Resumo';
-                    $itemCount = 3;
+                    $message = 'This value was prepared in a PHP block.';
                 @endphp
-
-                <p>{{ $pageTitle }}: {{ $itemCount }} itens</p>
+                <p>{{ $message }}</p>
             </section>
         </main>
 
-        <style scoped>
+        <style>
             :root {
-                --baseons-color: #3157a4;
-                --baseons-ink: #1f2937;
-                --baseons-muted: #64748b;
-                --baseons-surface: #ffffff;
-                --baseons-background: #f3f6fb;
-                --baseons-border: #dce4f0;
+                color-scheme: light;
+                font-family: system-ui, sans-serif;
+                color: #1f2937;
+                background: #f3f6fb;
             }
 
             body {
-                max-width: 880px;
-                margin: 0 auto;
-                padding: 48px 24px;
-                background: var(--baseons-background);
-                color: var(--baseons-ink);
-                font-family: system-ui, sans-serif;
+                width: min(900px, calc(100% - 32px));
+                margin: 40px auto;
                 line-height: 1.6;
             }
 
+            section,
             .page-header {
-                margin-bottom: 32px;
-            }
-
-            .eyebrow {
-                color: var(--baseons-color);
-                font-size: 0.8rem;
-                font-weight: 700;
-                letter-spacing: 0.08em;
-                text-transform: uppercase;
+                margin-block: 20px;
+                padding: 24px;
+                border: 1px solid #dce4f0;
+                border-radius: 12px;
+                background: #fff;
             }
 
             h1,
             h2 {
-                line-height: 1.2;
-            }
-
-            h1 {
-                margin: 8px 0;
-                font-size: 2.5rem;
-            }
-
-            h2 {
-                margin: 0 0 16px;
-                color: var(--baseons-color);
-                font-size: 1.25rem;
-            }
-
-            .content {
-                display: grid;
-                gap: 20px;
-            }
-
-            .card {
-                padding: 24px;
-                border: 1px solid var(--baseons-border);
-                border-radius: 12px;
-                background: var(--baseons-surface);
-                box-shadow: 0 4px 16px #1f29370d;
+                color: #3157a4;
             }
 
             .notice {
-                padding: 12px 16px;
-                border-left: 4px solid var(--baseons-color);
-                background: var(--baseons-background);
-            }
-
-            .item-list,
-            .numbered-items,
-            .example-links {
-                display: grid;
-                gap: 12px;
-            }
-
-            .example-links a {
-                color: var(--baseons-color);
-            }
-
-            label,
-            input {
-                display: block;
-                margin: 8px 0;
-            }
-
-            input {
-                max-width: 100%;
-                padding: 10px 12px;
-                border: 1px solid var(--baseons-border);
-                border-radius: 6px;
+                padding: 12px;
+                border-left: 4px solid #3157a4;
+                background: #f3f6fb;
             }
 
         </style>
 
-        <script type="module">
-            const userName = '{{ $user->name }}';
-            const itemCount = {
-                {
-                    $itemCount
-                }
-            };
+        <script>
+            const { currentUser, itemCount } = document.body.dataset;
+            console.log(`Page loaded for ${currentUser}: ${itemCount} items.`);
 
         </script>
     </body>
