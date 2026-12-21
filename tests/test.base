@@ -145,7 +145,10 @@
         </style>
 
         <script>
-            const { currentUser, itemCount } = document.body.dataset;
+            const {
+                currentUser,
+                itemCount
+            } = document.body.dataset;
             console.log(`Page loaded for ${currentUser}: ${itemCount} items.`);
 
         </script>
