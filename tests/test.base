@@ -34,8 +34,8 @@
 
             <section class="card" id="conditions">
                 <h2>Condicionais</h2>
-                @if(condition)<p></p>
-                @endif
+                @if(condition)um@elseif(condition)dois@endif
+                <p>ops</p>
 
                 @if($user->isAdmin)
                     <p class="notice">Área de administração</p>
@@ -121,7 +121,7 @@
                 --baseons-muted: #64748b;
                 --baseons-surface: #ffffff;
                 --baseons-background: #f3f6fb;
-                --baseons-border: #dce4f0;              
+                --baseons-border: #dce4f0;
             }
 
             body {

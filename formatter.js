@@ -52,6 +52,24 @@ function protectForConditionComparisons(text) {
     }).join('\n');
 }
 
+function hasInlineDirectivePair(line, openingName) {
+    const ending = blockEndings[openingName];
+    if (!ending) return false;
+
+    const directiveNames = [...line.matchAll(/@([A-Za-z]+)/g)]
+        .map(match => match[1].toLowerCase());
+    let depth = 0;
+    for (const name of directiveNames) {
+        if (name === openingName) {
+            depth++;
+        } else if (name === ending && depth > 0) {
+            depth--;
+            if (depth === 0) return true;
+        }
+    }
+    return false;
+}
+
 function indentDirectiveBlocks(text, options) {
     const indentSize = Number(options?.indent_size) || 4;
     const indentChar = options?.indent_char || ' ';
@@ -115,6 +133,14 @@ function indentDirectiveBlocks(text, options) {
 
         const [, indentation, name] = directive;
         const normalizedName = name.toLowerCase();
+
+        if (blockEndings[normalizedName] && hasInlineDirectivePair(line, normalizedName)) {
+            if (stack.length) {
+                const blockIndentation = stack.at(-1).indentation + unit;
+                return blockIndentation + line.slice(indentation.length);
+            }
+            return indentation + line.slice(indentation.length);
+        }
 
         if (normalizedName === 'php') {
             if (!stack.length) return line;

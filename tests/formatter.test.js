@@ -102,3 +102,23 @@ assert.match(formattedPhpBlock, /\n        if \(\$test\) \{\n/);
 assert.match(formattedPhpBlock, /\n            \$test .= 'ok';\n/);
 assert.match(formattedPhpBlock, /\n        \}\n/);
 assert.match(formattedPhpBlock, /\n    @endphp\n/);
+
+const formattedInlineIf = formatBaseons(
+    '@if(condition)<p>ola</p>@endif\n'
+    + '    <p>ops</p>',
+    options
+);
+assert.equal(
+    formattedInlineIf,
+    '@if(condition)<p>ola</p>@endif\n<p>ops</p>\n'
+);
+
+const formattedInlineIfInDiv = formatBaseons(
+    '<div>\n'
+    + '    @if(condition)<p>ola</p>@endif\n'
+    + '        <p>ops</p>\n'
+    + '</div>',
+    options
+);
+assert.match(formattedInlineIfInDiv, /\n    @if\(condition\)<p>ola<\/p>@endif\n/);
+assert.match(formattedInlineIfInDiv, /\n    <p>ops<\/p>\n/);
