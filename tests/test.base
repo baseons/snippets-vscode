@@ -11,7 +11,7 @@
         {{-- Comentários Baseons não aparecem no HTML renderizado. --}}
 
         <header class="page-header">
-            <p class="eyebrow">Guia de exemplos</p>
+            <p class="eyebrow" {{ $test->a }} @csrf>Guia de exemplos</p>
             <h1>Plugin Baseons</h1>
             <p>Diretivas, expressões e blocos em um único template.</p>
         </header>
@@ -83,6 +83,7 @@
                     <a href="@route('products.show')">Detalhes do produto</a>
                 </nav>
 
+                @server('game.snake')
                 <a href="@server('game.snake')">Server</a>
             </section>
 
