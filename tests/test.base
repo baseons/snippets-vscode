@@ -14,7 +14,7 @@
             <p class="eyebrow" {{ $test->a }} @csrf>Guia de exemplos</p>
             <h1>Plugin Baseons</h1>
             <p>Diretivas, expressões e blocos em um único template.</p>
-        </header>      
+        </header>
 
         <main class="content">
             <section class="card" id="expressions">
